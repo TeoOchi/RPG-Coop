@@ -1,103 +1,161 @@
 import time, os, random
 
+terminalClear = True
+waitTime = 3
+
 def clear():
-    os.system('cls' if os.name == 'nt' else 'clear')
+    if terminalClear:
+        os.system('cls' if os.name == 'nt' else 'clear')
 
 def wait():
-    time.sleep(3)
+    time.sleep(waitTime)
 
 #Listas
 p1Inv = []
 p2Inv = []
 
-clear()
-print("+-------------------------------+")
-print("|          COOP - MENU          |")
-print("+-------------------------------+")
-print("[1] | Iniciar jogo")
-print("[2] | Opções")
-print("[3] | Conquistas")
-print("[4] | Encerrar jogo")
-print("+-------------------------------+")
+def optionsMenu():
+    global terminalClear, waitTime
+    print("+-------------------------------+")
+    print("|            OPÇÕES             |")
+    print("+-------------------------------+")
+    if terminalClear:
+        print("[1] | Clear - Limpa o terminal após uma ação (Ativado)")
+    else:
+        print("[1] | Clear - Limpa o terminal após uma ação (Desativado)")
+    print(f"[2] | Wait - Tempo de espera até a próxima mensagem (Atual: {waitTime})")
+    print("[3] | Voltar")
+    try:
+        optionsChoice = int(input("O que alterar: "))
+    except ValueError:
+        optionsChoice = 0
+    while optionsChoice not in [1, 2, 3]:
+        optionsChoice = int(input("Escolha ação válida: "))
 
-escolha_menu = int(input("Selecione uma opção:"))
-
-match escolha_menu:
-    case 1:
-        print("+-------------------------------+")
-        print("Jogo iniciado")
-        wait()
-
+    if optionsChoice == 1:
         clear()
+        if terminalClear:
+            terminalClear = False
+            print("Clear desativado.")
+            print("-" * 50)
+            wait()
+            clear()
+            optionsMenu()
+        else:
+            terminalClear = True
+            print("Clear ativado.")
+            print("-" * 50)
+            wait()
+            clear()
+            optionsMenu()
+        
+    elif optionsChoice == 2:
+        newWaitTime = float(input("Determine novo tempo de espera: "))
+        waitTime = newWaitTime
+        print(f"Novo tempo de espera determinado como {waitTime} segundos.")
         print("-" * 50)
-        p1 = str(input("Nome do Jogador 1: "))
-        print("[1] | Espada - Dano físico médio, chance de crítico")
-        print("[2] | Machado duplo - Dano físico alto, custa energia")
-        print("[3] | Adaga - Dano físico fraco, chance de atacar 2x")
-        print("[4] | Arco e flecha - Dano à distância médio, perfura defesa")
-        print("-" * 50)
+        wait()
+        clear()
+        optionsMenu()
+    elif optionsChoice == 3:
+        clear()
+        mainmenu()
 
-        p1arma = int(input("Escolha sua arma: "))
+clear()
+def mainmenu():
+    print("+-------------------------------+")
+    print("|          COOP - MENU          |")
+    print("+-------------------------------+")
+    print("[1] | Iniciar jogo")
+    print("[2] | Opções")
+    print("[3] | Conquistas")
+    print("[4] | Encerrar jogo")
+    print("+-------------------------------+")
 
-        match p1arma:
-            case 1:
-                print(f"{p1} escolheu a Espada!")
-                p1Inv.append("id001")
-                print("-" * 50)
-                wait()
-                clear()
-            case 2:
-                print(f"{p1} escolheu o Machado!")
-                p1Inv.append("id002")
-                print("-" * 50)
-                wait()
-                clear()
-            case 3:
-                print(f"{p1} escolheu a Adaga!")
-                p1Inv.append("id003")
-                print("-" * 50)
-                wait()
-                clear()
-            case 4:
-                print(f"{p1} escolheu o Arco!")
-                p1Inv.append("id004")
-                print("-" * 50)
-                wait()
-                clear()
+    escolha_menu = int(input("Selecione uma opção:"))
 
-        print("-" * 50)
-        p2 = str(input("Nome do Jogador 2: "))
-        print("-" * 50)
-        print("[1] | Espada - Dano físico médio, chance de crítico")
-        print("[2] | Machado duplo - Dano físico alto, custa energia")
-        print("[3] | Adaga - Dano físico fraco, chance de atacar 2x")
-        print("[4] | Arco e flecha - Dano à distância médio, perfura defesa")
-        print("-" * 50)
+    match escolha_menu:
+        case 1:
+            print("+-------------------------------+")
+            print("Jogo iniciado")
+            wait()
 
-        p2arma = int(input("Escolha sua arma: "))
+            clear()
+            print("-" * 50)
+            p1 = str(input("Nome do Jogador 1: "))
+            print("[1] | Espada - Dano físico médio, chance de crítico")
+            print("[2] | Machado duplo - Dano físico alto, custa energia")
+            print("[3] | Adaga - Dano físico fraco, chance de atacar 2x")
+            print("[4] | Arco e flecha - Dano à distância médio, perfura defesa")
+            print("-" * 50)
 
-        match p2arma:
-            case 1:
-                print(f"{p2} escolheu a Espada!")
-                p2Inv.append("id001")
-                print("-" * 50)
-                wait()
-                clear()
-            case 2:
-                print(f"{p2} escolheu o Machado!")
-                p2Inv.append("id002")
-                print("-" * 50)
-                wait()
-                clear()
-            case 3:
-                print(f"{p2} escolheu a Adaga!")
-                p2Inv.append("id003")
-                print("-" * 50)
-                wait()
-                clear()
-            case 4:
-                print(f"{p2} escolheu o Arco!")
-                p2Inv.append("id004")
-                print("-" * 50)
-                wait()
-                clear()
+            p1arma = int(input("Escolha sua arma: "))
+
+            match p1arma:
+                case 1:
+                    print(f"{p1} escolheu a Espada!")
+                    p1Inv.append("id001")
+                    print("-" * 50)
+                    wait()
+                    clear()
+                case 2:
+                    print(f"{p1} escolheu o Machado!")
+                    p1Inv.append("id002")
+                    print("-" * 50)
+                    wait()
+                    clear()
+                case 3:
+                    print(f"{p1} escolheu a Adaga!")
+                    p1Inv.append("id003")
+                    print("-" * 50)
+                    wait()
+                    clear()
+                case 4:
+                    print(f"{p1} escolheu o Arco!")
+                    p1Inv.append("id004")
+                    print("-" * 50)
+                    wait()
+                    clear()
+
+            print("-" * 50)
+            p2 = str(input("Nome do Jogador 2: "))
+            print("-" * 50)
+            print("[1] | Espada - Dano físico médio, chance de crítico")
+            print("[2] | Machado duplo - Dano físico alto, custa energia")
+            print("[3] | Adaga - Dano físico fraco, chance de atacar 2x")
+            print("[4] | Arco e flecha - Dano à distância médio, perfura defesa")
+            print("-" * 50)
+
+            p2arma = int(input("Escolha sua arma: "))
+
+            match p2arma:
+                case 1:
+                    print(f"{p2} escolheu a Espada!")
+                    p2Inv.append("id001")
+                    print("-" * 50)
+                    wait()
+                    clear()
+                case 2:
+                    print(f"{p2} escolheu o Machado!")
+                    p2Inv.append("id002")
+                    print("-" * 50)
+                    wait()
+                    clear()
+                case 3:
+                    print(f"{p2} escolheu a Adaga!")
+                    p2Inv.append("id003")
+                    print("-" * 50)
+                    wait()
+                    clear()
+                case 4:
+                    print(f"{p2} escolheu o Arco!")
+                    p2Inv.append("id004")
+                    print("-" * 50)
+                    wait()
+                    clear()
+
+        case 2:
+            clear()
+            optionsMenu()
+
+mainmenu()

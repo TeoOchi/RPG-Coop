@@ -47,7 +47,7 @@ def p1abilities_menu():
     print("+--------------------------------------------------------+")
 
 def p2abilities_menu():
-    print("+--------------------------------------------------------+")
+    print("\033[31m+--------------------------------------------------------+")
     print("|                MENU DE HABILIDADES                     |")
     print("+--------------------------------------------------------+")
     if "id001" in p2Inv:
@@ -62,7 +62,7 @@ def p2abilities_menu():
     if "id004" in p2Inv:
         print("|[1] | Pierce - Tiro carregado que perfura defesa        |")
         print("|[2] | Mark Target - Revela ponto fraco, aumentando dano |")
-    print("+--------------------------------------------------------+")
+    print("+--------------------------------------------------------+\033[0m")
 
 #Listas
 p1Inv = []

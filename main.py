@@ -178,7 +178,7 @@ def mainmenu():
             print("+-------------------------------+")
             print("|          CONQUISTAS           |")
             print("+-------------------------------+")
-            print("[!] Em breve")
+            print("|[!] Em breve                    |")
             print("+-------------------------------+")
             time.sleep(3)
             clear()

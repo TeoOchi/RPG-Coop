@@ -158,4 +158,18 @@ def mainmenu():
             clear()
             optionsMenu()
 
+        case 3:
+            print("+-------------------------------+")
+            print("|          CONQUISTAS           |")
+            print("+-------------------------------+")
+            print("[!] Em breve")
+            print("+-------------------------------+")
+            time.sleep(3)
+            clear()
+            mainmenu()
+
+        case 4:
+            print("Jogo encerrado.")
+            print("+-------------------------------+")
+
 mainmenu()

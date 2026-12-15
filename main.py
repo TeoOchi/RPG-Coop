@@ -10,51 +10,77 @@ def wait():
 p1Inv = []
 p2Inv = []
 
+clear()
 print("-" * 50)
 p1 = str(input("Nome do Jogador 1: "))
-print("[1]-Espada")
-print("[2]-Machado duplo")
-print("[3]-Adaga")
-print("[4]-Arco e flecha")
+print("[1] | Espada")
+print("[2] | Machado duplo")
+print("[3] | Adaga")
+print("[4] | Arco e flecha")
+print("-" * 50)
 
-p1arma = int(input("Escolha sua arma:"))
+p1arma = int(input("Escolha sua arma: "))
 
 match p1arma:
     case 1:
-        print(f"{p1} escolheu a espada")
+        print(f"{p1} escolheu a Espada!")
         p1Inv.append("id001")
+        print("-" * 50)
+        wait()
+        clear()
     case 2:
-        print(f"{p1} escolheu o machado duplo")
+        print(f"{p1} escolheu o Machado!")
         p1Inv.append("id002")
+        print("-" * 50)
+        wait()
+        clear()
     case 3:
-        print(f"{p1} escolheu a adaga")
+        print(f"{p1} escolheu a Adaga!")
         p1Inv.append("id003")
+        print("-" * 50)
+        wait()
+        clear()
     case 4:
-        print(f"{p1} escolheu o arco e flecha")
+        print(f"{p1} escolheu o Arco!")
         p1Inv.append("id004")
+        print("-" * 50)
+        wait()
+        clear()
 
 print("-" * 50)
 p2 = str(input("Nome do Jogador 2: "))
 print("-" * 50)
-print("[1]-Espada")
-print("[2]-Machado duplo")
-print("[3]-Adaga")
-print("[4]-Arco e flecha")
+print("[1] | Espada")
+print("[2] | Machado duplo")
+print("[3] | Adaga")
+print("[4] | Arco e flecha")
 print("-" * 50)
 
-p2arma = int(input("Escolha sua arma:"))
+p2arma = int(input("Escolha sua arma: "))
 
 match p2arma:
     case 1:
-        print(f"{p2} escolheu a espada")
-        p1Inv.append("id001")
+        print(f"{p2} escolheu a Espada!")
+        p2Inv.append("id001")
+        print("-" * 50)
+        wait()
+        clear()
     case 2:
-        print(f"{p2} escolheu o machado duplo")
-        p1Inv.append("id002")
+        print(f"{p2} escolheu o Machado!")
+        p2Inv.append("id002")
+        print("-" * 50)
+        wait()
+        clear()
     case 3:
-        print(f"{p2} escolheu a adaga")
-        p1Inv.append("id003")
+        print(f"{p2} escolheu a Adaga!")
+        p2Inv.append("id003")
+        print("-" * 50)
+        wait()
+        clear()
     case 4:
-        print(f"{p2} escolheu o arco e flecha")
-        p1Inv.append("id004")
+        print(f"{p2} escolheu o Arco!")
+        p2Inv.append("id004")
+        print("-" * 50)
+        wait()
+        clear()
 

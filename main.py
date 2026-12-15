@@ -6,6 +6,64 @@ def clear():
 def wait():
     time.sleep(3)
 
+def p1menu():
+    print("+-------------------------------------------+")
+    print("|               MENU JOGADOR 1              |")
+    print("+-------------------------------------------+")
+    print("|[1] | Basic attack - Ataque básico         |")
+    print("|[2] | Abilities - Menu de habilidades      |")
+    print("|[3] | Pass - Pula seu turno e restaura SP  |")
+    print("+-------------------------------------------+")
+
+    escolha_p1menu = int(input("Selecione sua ação:"))
+
+    match escolha_p1menu:
+        
+        case 1:
+            print("Ataque básico selecionado")
+        
+        case 2:
+            print("Menu de habilidades selecionado")
+        
+        case 3:
+            print("Seu turno foi pulado (+10 SP)")
+
+def p1abilities_menu():
+    print("+--------------------------------------------------------+")
+    print("|                MENU DE HABILIDADES                     |")
+    print("+--------------------------------------------------------+")
+    if "id001" in p1Inv:
+        print("|[1] | X-Slash - Golpe com chance de acertar 2 vezes     |")
+        print("|[2] | Parry - Reflete completamente o dano sofrido      |")
+    if "id002" in p1Inv:
+        print("|[1] | Chop - Ataque pesado com chance de Stun           |")
+        print("|[2] | Charge - Sacrifica 35 HP para dobrar o dano")
+    if "id003" in p1Inv:
+        print("|[1] | Stab - Esfaqueia o inimigo. Chance de Sangramento |")
+        print("|[2] | Smoke Bomb - Aumenta chance de esquiva para p1/p2 |")
+    if "id004" in p1Inv:
+        print("|[1] | Pierce - Tiro carregado que perfura defesa        |")
+        print("|[2] | Mark Target - Revela ponto fraco, aumentando dano |")
+    print("+--------------------------------------------------------+")
+
+def p2abilities_menu():
+    print("+--------------------------------------------------------+")
+    print("|                MENU DE HABILIDADES                     |")
+    print("+--------------------------------------------------------+")
+    if "id001" in p2Inv:
+        print("|[1] | X-Slash - Golpe com chance de acertar 2 vezes     |")
+        print("|[2] | Parry - Reflete completamente o dano sofrido      |")
+    if "id002" in p2Inv:
+        print("|[1] | Chop - Ataque pesado com chance de Stun           |")
+        print("|[2] | Charge - Sacrifica 35 HP para dobrar o dano")
+    if "id003" in p2Inv:
+        print("|[1] | Stab - Esfaqueia o inimigo. Chance de Sangramento |")
+        print("|[2] | Smoke Bomb - Aumenta chance de esquiva para p1/p2 |")
+    if "id004" in p2Inv:
+        print("|[1] | Pierce - Tiro carregado que perfura defesa        |")
+        print("|[2] | Mark Target - Revela ponto fraco, aumentando dano |")
+    print("+--------------------------------------------------------+")
+
 #Listas
 p1Inv = []
 p2Inv = []

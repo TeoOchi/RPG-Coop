@@ -10,6 +10,16 @@ def clear():
 def wait():
     time.sleep(waitTime)
 
+#Dicionário de cores (Add)
+cores = {
+    "1": ("\033[0m", "Padrão (Branco/Cinza)"),
+    "2": ("\033[32m", "Verde"),
+    "3": ("\033[36m", "Ciano (Azul claro)"),
+    "4": ("\033[33m", "Amarelo"),
+    "5": ("\033[31m", "Vermelho"),
+    "6": ("\033[35m", "Roxo / Magenta")
+}
+
 #Listas
 p1Inv = []
 p2Inv = []
@@ -66,10 +76,10 @@ def mainmenu():
     print("+-------------------------------+")
     print("|          COOP - MENU          |")
     print("+-------------------------------+")
-    print("[1] | Iniciar jogo")
-    print("[2] | Opções")
-    print("[3] | Conquistas")
-    print("[4] | Encerrar jogo")
+    print("|[1] | Iniciar jogo             |")
+    print("|[2] | Opções                   |")
+    print("|[3] | Conquistas               |")
+    print("|[4] | Encerrar jogo            |")
     print("+-------------------------------+")
 
     escolha_menu = int(input("Selecione uma opção:"))
@@ -116,6 +126,9 @@ def mainmenu():
                     print("-" * 50)
                     wait()
                     clear()
+                case _:
+                    print("Item inválido! Selecione um item válido.\n")
+                    
 
             print("-" * 50)
             p2 = str(input("Nome do Jogador 2: "))
@@ -153,6 +166,9 @@ def mainmenu():
                     print("-" * 50)
                     wait()
                     clear()
+                case _:
+                    print("Item inválido! Selecione um item válido.\n")
+                    
 
         case 2:
             clear()
@@ -171,5 +187,6 @@ def mainmenu():
         case 4:
             print("Jogo encerrado.")
             print("+-------------------------------+")
+            
 
 mainmenu()

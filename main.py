@@ -61,8 +61,30 @@ def optionsMenu():
         clear()
         mainmenu()
 
+def p1Menu():
+    global p1Inv, p1
+    clear()
+    print("=" * 50)
+    print("HP do Jogador 1: {p1hp}/{p1maxhp}")
+    print("SP do Jogador 2: {p1sp}/{p1maxsp}")
+    print("=" * 50)
+    print(f"===================={p1} - Ação====================")
+    p1Options = [1, 2, 3]
+    if "id001" in p1Inv:
+        print("[1] | Attack - Dano físico médio")
+    if "id002" in p1Inv:
+        print("[1] | Attack - Dano físico alto (2 SP)")
+    if "id003" in p1Inv:
+        print("[1] | Attack - Dano físico baixo")    
+    if "id004" in p1Inv:
+        print("[1] | Shoot - Dano médio à distância")
+    print("[2] | Abilities - Menu de habilidades")
+    print("[3] | Pass - Pula seu turno para recuperar SP.")
+    p1Action = int(input("Escolha uma ação: "))
+
 clear()
 def mainmenu():
+    global p1, p2
     print("+-------------------------------+")
     print("|          COOP - MENU          |")
     print("+-------------------------------+")
@@ -153,6 +175,12 @@ def mainmenu():
                     print("-" * 50)
                     wait()
                     clear()
+            print("+-------------------------------+")
+            print("|       BATALHA INICIADA!       |")
+            print("+-------------------------------+")
+            wait()
+            clear()
+            p1Menu()
 
         case 2:
             clear()

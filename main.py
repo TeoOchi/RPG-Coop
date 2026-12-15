@@ -1,5 +1,11 @@
 import time, os, random
 
+def clear():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+def wait():
+    time.sleep(3)
+
 #Listas
 p1Inv = []
 p2Inv = []
